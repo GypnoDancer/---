@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kazik Browser</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <header class="browser-header">
+            <div class="coins-display">
+                <span class="coin-icon">🪙</span>
+                <span id="coins-count">1000</span>
+            </div>
+            <div class="address-bar">
+                <input type="text" id="url-input" placeholder="Enter URL to browse...">
+                <button id="go-btn">Go</button>
+            </div>
+        </header>
+        
+        <div class="main-container">
+            <iframe id="browser-frame" src="https://www.google.com"></iframe>
+            
+            <div class="sidebar">
+                <h2>Casino Games</h2>
+                <div class="games-list">
+                    <button class="game-btn" data-game="upgrade">Upgrade</button>
+                    <button class="game-btn" data-game="rocket">Rocket</button>
+                    <button class="game-btn" data-game="slots">Slots</button>
+                    <button class="game-btn" data-game="lottery">Lottery</button>
+                    <button class="game-btn" data-game="keno">Keno</button>
+                    <button class="game-btn" data-game="mines">Mines</button>
+                    <button class="game-btn" data-game="dice">Dice</button>
+                    <button class="game-btn" data-game="crash">Crash</button>
+                </div>
+                
+                <div class="game-container">
+                    <div id="game-content">
+                        <div class="welcome-message">
+                            <h3>Welcome to Kazik Browser Casino!</h3>
+                            <p>Browse the web and earn coins! Spend them on casino games in the sidebar.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
