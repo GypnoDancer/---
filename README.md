@@ -1,6 +1,6 @@
-# Kazik Browser
+# Kazik Browser & Casino Simulator
 
-A unique web browser where you earn coins for browsing and can spend them on casino games in the sidebar.
+A unique web browser where you earn coins for browsing and can spend them on casino games in the sidebar, plus a standalone casino simulator with 1000 coins to start.
 
 ## Features
 
@@ -15,6 +15,7 @@ A unique web browser where you earn coins for browsing and can spend them on cas
   - Mines
   - Dice Game
   - Crash Game
+- **Standalone Casino Simulator**: Python-based casino with multiple games
 - **Animations**: Beautiful animations and visual effects
 - **Responsive Design**: Works on different screen sizes
 
@@ -25,6 +26,7 @@ A unique web browser where you earn coins for browsing and can spend them on cas
 3. Enter your bet amount and play the game
 4. Win coins or lose them based on the game outcome
 5. Use your coins to play more games or try to maximize your earnings
+6. Alternatively, run the standalone casino simulator: `python casino_simulator.py`
 
 ## Games
 
@@ -37,10 +39,20 @@ A unique web browser where you earn coins for browsing and can spend them on cas
 - **Dice**: Roll dice and bet on the outcome
 - **Crash**: Cash out before the multiplier crashes
 
+## Standalone Casino Simulator
+
+Run `python casino_simulator.py` to play the standalone version with these games:
+- **Crash** 📈 - Увеличивающийся множитель, нужно забрать выигрыш до "краха"
+- **Keno** 🎯 - Выберите 3 числа, если 2 или более совпадут - вы выигрываете
+- **Upgrade** 🚀 - Угадывайте, будет ли следующее число выше или ниже текущего
+- **Roulette** ⚪ - Ставки на числа, цвета или чет/нечет
+- **Slots** 🎰 - Трехбарабанный слот-машина
+
 ## Technical Details
 
 - Built with HTML, CSS, and JavaScript
+- Standalone version in Python
 - No external dependencies
-- All game logic implemented in vanilla JavaScript
+- All game logic implemented in vanilla JavaScript/Python
 - Responsive design for all screen sizes
 - Visual feedback with animations and effects
