@@ -30,12 +30,11 @@ class KazikBrowser {
             }
         });
         
-        // Game buttons
-        const gameBtns = document.querySelectorAll('.game-btn');
-        gameBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                this.openGame(btn.dataset.game);
-            });
+        // Use event delegation for game buttons since they might be added dynamically
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('game-btn')) {
+                this.openGame(e.target.dataset.game);
+            }
         });
     }
 
@@ -82,15 +81,23 @@ class KazikBrowser {
 
     showCoinAnimation() {
         const coinIcon = document.querySelector('.coin-icon');
+        if (!coinIcon) return;
+        
         const coinAnim = document.createElement('div');
         coinAnim.className = 'coin-animation';
         coinAnim.textContent = '🪙';
-        coinAnim.style.left = coinIcon.getBoundingClientRect().left + 'px';
-        coinAnim.style.top = coinIcon.getBoundingClientRect().top + 'px';
+        
+        // Get position relative to viewport
+        const rect = coinIcon.getBoundingClientRect();
+        coinAnim.style.left = (rect.left + window.scrollX) + 'px';
+        coinAnim.style.top = (rect.top + window.scrollY) + 'px';
+        coinAnim.style.position = 'fixed'; // Use fixed positioning
         document.body.appendChild(coinAnim);
         
         setTimeout(() => {
-            document.body.removeChild(coinAnim);
+            if (coinAnim.parentNode) {
+                document.body.removeChild(coinAnim);
+            }
         }, 1000);
     }
 
@@ -983,7 +990,20 @@ function addPulseAnimation(element) {
     }, 500);
 }
 
-// Add event listener to coins display for pulse effect
-document.getElementById('coins-count').addEventListener('DOMSubtreeModified', function() {
-    addPulseAnimation(this);
-});
+// Use MutationObserver instead of deprecated DOMSubtreeModified
+const coinsElement = document.getElementById('coins-count');
+if (coinsElement) {
+    const observer = new MutationObserver(function(mutations) {
+        mutations.forEach(function(mutation) {
+            if (mutation.type === 'childList' || mutation.type === 'characterData') {
+                addPulseAnimation(coinsElement);
+            }
+        });
+    });
+    
+    observer.observe(coinsElement, {
+        childList: true,
+        characterData: true,
+        subtree: true
+    });
+}
